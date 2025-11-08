@@ -69,3 +69,51 @@ export function isTheme (theme) {
   }
   return false
 }
+
+// Detect if a number is likely a Unix timestamp and format it
+export function detectAndFormatTimestamp (value) {
+  // Unix timestamps are typically:
+  // - In seconds: 10 digits (1000000000 to 9999999999)
+  // - In milliseconds: 13 digits (1000000000000 to 9999999999999)
+
+  // Check if value is a valid integer
+  if (typeof value !== 'number' || !Number.isInteger(value)) {
+    return null
+  }
+
+  let timestamp = value
+  let isMilliseconds = false
+
+  // Check for milliseconds timestamp (13 digits)
+  if (value >= 1000000000000 && value <= 9999999999999) {
+    timestamp = value
+    isMilliseconds = true
+  } else if (value >= 1000000000 && value <= 9999999999) {
+    // Check for seconds timestamp (10 digits)
+    timestamp = value * 1000 // Convert to milliseconds
+    isMilliseconds = false
+  } else {
+    // Not a likely timestamp
+    return null
+  }
+
+  try {
+    const date = new Date(timestamp)
+    // Verify the date is valid
+    if (isNaN(date.getTime())) {
+      return null
+    }
+
+    // Format the date in a readable way
+    const formatted = date.toISOString()
+    const localeString = date.toLocaleString()
+
+    return {
+      formatted,
+      localeString,
+      isMilliseconds
+    }
+  } catch (e) {
+    return null
+  }
+}

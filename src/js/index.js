@@ -61,7 +61,8 @@ class ReactJsonView extends React.PureComponent {
     selectOnFocus: false,
     keyModifier: e => e.metaKey || e.ctrlKey,
     bigNumber: null,
-    showComma: true
+    showComma: true,
+    displayTimestamp: true
   }
 
   // will trigger whenever setState() is called, or parent passes in new props.
